@@ -51,10 +51,10 @@ const projects: Project[] = [
     openUrl: 'https://one4sv-il.vercel.app/',
     sourceUrl: 'https://github.com/one4sv/one4sv-studio/tree/main/lab',
     screenshots: [
-      { src: '/assets/il-projects.webp', title: 'Проекты', description: 'Обзор рабочих пространств и создание проекта' },
-      { src: '/assets/il-experiments.webp', title: 'Эксперименты', description: 'Выбор эксперимента внутри проекта Achieve Together' },
-      { src: '/assets/il-preview.webp', title: 'Предпросмотр', description: 'Интерактивные варианты интерфейса и замечания' },
-      { src: '/assets/il-components.webp', title: 'Компоненты', description: 'Живые элементы, код, ревизии и замечания' }
+      { src: '/assets/il-projects.png', title: 'Проекты', description: 'Обзор рабочих пространств и создание проекта' },
+      { src: '/assets/il-experiments.png', title: 'Эксперименты', description: 'Выбор эксперимента внутри проекта Achieve Together' },
+      { src: '/assets/il-preview.png', title: 'Предпросмотр', description: 'Интерактивные варианты интерфейса и замечания' },
+      { src: '/assets/il-components.png', title: 'Компоненты', description: 'Живые элементы, код, ревизии и замечания' }
     ]
   },
   {
@@ -69,7 +69,7 @@ const projects: Project[] = [
     technologies: ['HTML', 'CSS', 'JavaScript', 'PWA'],
     openUrl: 'https://oneacc.vercel.app/',
     screenshots: [
-      { src: '/assets/oneacc-overview.webp', title: 'Обзор', description: 'Демонстрационный хаб аккаунта и продуктов студии' }
+      { src: '/assets/oneacc-overview.png', title: 'Обзор', description: 'Демонстрационный хаб аккаунта и продуктов студии' }
     ]
   },
   {
@@ -148,7 +148,7 @@ function InteractiveHero() {
     <div className="hero-note"><span className="green-dot" /> independent digital studio</div>
     <div className="hero-brand">
       <div className="orbit" aria-hidden="true"><span /></div>
-      <h1 id="hero-title"><img className="hero-studio-mark" src="/assets/studio-mark.webp" alt="" width="128" height="128" /><Brand big /></h1>
+      <h1 id="hero-title"><img className="hero-studio-mark" src="/assets/studio-mark.svg" alt="" width="128" height="128" /><Brand big /></h1>
     </div>
     <p>Продукты, сервисы и немного экспериментов.</p>
   </section>;
@@ -200,7 +200,7 @@ function ThemePicker() {
 function Header() {
   return <header className="header" id="top">
     <div className="container header-inside">
-      <a className="header-brand" href="#top" aria-label="one4sv.studio — наверх"><img className="studio-mark" src="/assets/studio-mark.webp" alt="" width="40" height="40" /><Brand /></a>
+      <a className="header-brand" href="#top" aria-label="one4sv.studio — наверх"><img className="studio-mark" src="/assets/studio-mark.svg" alt="" width="40" height="40" /><Brand /></a>
       <nav className="main-nav" aria-label="Основная навигация"><a href="#projects">проекты</a><a href="#about">о студии</a><a href="#contacts">контакты</a></nav>
       <div className="header-actions">
         <a className="github-link" href="https://github.com/one4sv" target="_blank" rel="noopener noreferrer" aria-label="GitHub one4sv">
