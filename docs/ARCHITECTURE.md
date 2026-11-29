@@ -16,3 +16,5 @@
 Данные проектов и изображений локальны в src/App.tsx, без внешних запросов и аутентификации. Сайт поддерживает тему браузера через prefers-color-scheme и ручное переопределение в localStorage.
 
 Иконки проектов хранятся локально в `public/assets/`: AT — `at-icon.svg`, IL — `il-icon.svg`, oneAcc — `oneacc-icon.svg`, студия — `studio-mark.svg`, Localhost Manager — `localhost-manager-icon.png` (оригинальная PNG-рамка из `.ico`). Не загружать иконки с GitHub Raw в рантайме.
+
+PWA: manifest с постоянным id `/`, самостоятельный режим, локальные PNG-иконки, service worker формируется Vite из фактических имён JS/CSS и списка статических ресурсов. Без внешней авторизации и кэширования сторонних ресурсов.

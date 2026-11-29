@@ -329,3 +329,31 @@ body { overflow-x: clip; }
   .header-inside { width: calc(100% - 24px); }
   .header-actions .github-link { display: none; }
 }
+
+/* Installed web app: safe areas without hardcoded status-bar dimensions. */
+:root { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); --safe-left: env(safe-area-inset-left, 0px); --safe-right: env(safe-area-inset-right, 0px); --header-height: 78px; background: var(--page); }
+html { scroll-padding-top: calc(var(--header-height) + var(--safe-top) + 16px); -webkit-text-size-adjust: 100%; }
+body { min-height: 100vh; min-height: 100dvh; }
+.site-root { min-height: 100vh; min-height: 100dvh; }
+.header { height: calc(var(--header-height) + var(--safe-top)); padding-top: var(--safe-top); }
+.container { width: min(calc(100% - 68px - var(--safe-left) - var(--safe-right)),1280px); }
+.hero { padding-left: max(16px,var(--safe-left)); padding-right: max(16px,var(--safe-right)); }
+footer { padding-bottom: var(--safe-bottom); }
+.preview-overlay { padding-top: calc(22px + var(--safe-top)); padding-bottom: calc(22px + var(--safe-bottom)); padding-left: max(22px,var(--safe-left)); padding-right: max(22px,var(--safe-right)); }
+.preview-content { max-height: calc(100dvh - 44px - var(--safe-top) - var(--safe-bottom)); }
+@media (max-width: 700px) {
+  :root { --header-height: 68px; }
+  .container { width: min(calc(100% - 40px - var(--safe-left) - var(--safe-right)),1280px); }
+  .preview-overlay { padding-top: calc(10px + var(--safe-top)); padding-bottom: calc(10px + var(--safe-bottom)); padding-left: max(10px,var(--safe-left)); padding-right: max(10px,var(--safe-right)); }
+  .preview-content { height: calc(100dvh - 20px - var(--safe-top) - var(--safe-bottom)); max-height: none; }
+  .preview-info { overscroll-behavior: contain; }
+  .round-arrow { min-width: 44px; min-height: 44px; }
+  .theme-trigger { min-height: 44px; }
+}
+@media (max-width: 380px) {
+  .header-inside { width: calc(100% - 24px - var(--safe-left) - var(--safe-right)); }
+}
+@media (display-mode: standalone) {
+  html { overscroll-behavior-y: none; }
+  .header { background: var(--page); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}

@@ -164,6 +164,16 @@ function ThemePicker() {
     if (theme === 'auto') document.documentElement.removeAttribute('data-theme');
     else document.documentElement.setAttribute('data-theme', theme);
     try { window.localStorage.setItem('one4sv-theme', theme); } catch { /* ignore */ }
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    const syncThemeColor = () => {
+      const dark = theme === 'dark' || (theme === 'auto' && media.matches);
+      const color = dark ? '#111213' : '#f6f6f5';
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color);
+      document.documentElement.style.backgroundColor = color;
+    };
+    syncThemeColor();
+    media.addEventListener('change', syncThemeColor);
+    return () => media.removeEventListener('change', syncThemeColor);
   }, [theme]);
 
   useEffect(() => {
