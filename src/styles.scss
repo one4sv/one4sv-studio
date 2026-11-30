@@ -97,9 +97,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .github-link:hover { opacity: 1; }
 .github-link svg { width: 21px; height: 21px; }
 .theme-picker { position: relative; }
-.theme-trigger { display: flex; align-items: center; gap: 10px; justify-content: center; min-width: 116px; height: 40px; border: 1px solid var(--border); background: var(--panel); border-radius: 30px; color: var(--muted); font-size: 14px; padding: 0 13px; }
-.theme-trigger:hover { border-color: var(--faint); color: var(--ink); }
-.theme-trigger svg:not(.down-chevron) { width: 17px; height: 17px; flex-shrink: 0; }
+.telegram-link { display: flex; align-items: center; gap: 10px; justify-content: center; min-width: 116px; height: 40px; border: 1px solid var(--border); background: var(--panel); border-radius: 30px; color: var(--muted); font-size: 14px; padding: 0 13px; }
+.telegram-link:hover { border-color: var(--faint); color: var(--ink); }
+.telegram-link svg { width: 17px; height: 17px; flex-shrink: 0; }
 .down-chevron { display: block; width: 15px; height: 15px; flex-shrink: 0; align-self: center; }
 .theme-menu { position: absolute; right: 0; top: calc(100% + 10px); z-index: 35; padding: 8px; width: 164px; background: var(--panel); border: 1px solid var(--border); box-shadow: var(--shadow); border-radius: 16px; display: grid; gap: 3px; }
 .theme-option { border: 0; border-radius: 10px; text-align: left; padding: 11px 12px; background: transparent; display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 14px; }
@@ -226,7 +226,7 @@ footer { border-top: 1px solid var(--border); background: var(--panel); }
   .main-nav { display: none; }
   .header-actions { gap: 12px; }
   .github-link svg { width: 19px; height: 19px; }
-  .theme-trigger { min-width: 96px; height: 36px; padding: 0 10px; gap: 7px; font-size: 14px; }
+  .telegram-link { min-width: 96px; height: 36px; padding: 0 10px; gap: 7px; font-size: 14px; }
   .hero { min-height: 340px; padding: 62px 0 56px; }
   .hero-note { font-size: 12px; }
   .hero-brand { margin: 31px 0 20px; }
@@ -314,7 +314,7 @@ body { overflow-x: clip; }
   .header-brand { width: auto; min-width: 0; }
   .header-brand .brand-name { font-size: clamp(14px,4.4vw,19px); }
   .header-actions { gap: 8px; }
-  .theme-trigger { min-width: 0; }
+  .telegram-link { min-width: 0; }
   .hero { padding-inline: 16px; overflow: hidden; }
   .hero-note { max-width: 100%; justify-content: center; font-size: clamp(10px,2.8vw,12px); gap: 7px; white-space: normal; }
   .green-dot { flex: none; }
@@ -348,7 +348,7 @@ footer { padding-bottom: var(--safe-bottom); }
   .preview-content { height: calc(100dvh - 20px - var(--safe-top) - var(--safe-bottom)); max-height: none; }
   .preview-info { overscroll-behavior: contain; }
   .round-arrow { min-width: 44px; min-height: 44px; }
-  .theme-trigger { min-height: 44px; }
+  .telegram-link { min-height: 44px; }
 }
 @media (max-width: 380px) {
   .header-inside { width: calc(100% - 24px - var(--safe-left) - var(--safe-right)); }

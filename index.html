@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
@@ -11,16 +11,6 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <link rel="manifest" href="/manifest.webmanifest"/>
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png"/>
-  <script>
-    (() => {
-      let theme = 'auto';
-      try { theme = localStorage.getItem('one4sv-theme') || localStorage.getItem('one4sv-studio-theme') || 'auto'; } catch {}
-      if (theme === 'dark' || theme === 'light') document.documentElement.dataset.theme = theme;
-      const dark = theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-      document.querySelector('meta[name="theme-color"]').content = dark ? '#111213' : '#f6f6f5';
-      document.documentElement.style.backgroundColor = dark ? '#111213' : '#f6f6f5';
-    })();
-  </script>
   <meta name="description" content="one4sv.studio — мои цифровые продукты: Achieve Together, Interactive Labs, oneAcc и Localhost Manager."/>
   <meta property="og:type" content="website"/>
   <meta property="og:title" content="one4sv.studio"/>

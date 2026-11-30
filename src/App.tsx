@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 
-type ThemeChoice = 'auto' | 'light' | 'dark';
 type Screenshot = { src: string; title: string; description: string };
 type Project = {
   id: string;
@@ -97,16 +96,6 @@ const futureProjects = [
   { name: "let’s Meet", status: 'заморожен', text: 'Встречи и события на карте.' }
 ];
 
-const getInitialTheme = (): ThemeChoice => {
-  try {
-    const value = window.localStorage.getItem('one4sv-theme');
-    if (value === 'auto' || value === 'light' || value === 'dark') return value;
-    const legacy = window.localStorage.getItem('one4sv-studio-theme');
-    if (legacy === 'auto' || legacy === 'light' || legacy === 'dark') return legacy;
-  } catch { /* Private mode can disable storage. */ }
-  return 'auto';
-};
-
 function Arrow({ direction }: { direction: 'left' | 'right' }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     {direction === 'left' ? <path d="m14 5-7 7 7 7" /> : <path d="m10 5 7 7-7 7" />}
@@ -154,59 +143,6 @@ function InteractiveHero() {
   </section>;
 }
 
-function ThemePicker() {
-  const [theme, setTheme] = useState<ThemeChoice>(getInitialTheme);
-  const [opened, setOpened] = useState(false);
-  const pickerRef = useRef<HTMLDivElement>(null);
-  const labels: Record<ThemeChoice, string> = { auto: 'Авто', light: 'Светлая', dark: 'Тёмная' };
-
-  useEffect(() => {
-    if (theme === 'auto') document.documentElement.removeAttribute('data-theme');
-    else document.documentElement.setAttribute('data-theme', theme);
-    try { window.localStorage.setItem('one4sv-theme', theme); } catch { /* ignore */ }
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const syncThemeColor = () => {
-      const dark = theme === 'dark' || (theme === 'auto' && media.matches);
-      const color = dark ? '#111213' : '#f6f6f5';
-      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color);
-      document.documentElement.style.backgroundColor = color;
-    };
-    syncThemeColor();
-    media.addEventListener('change', syncThemeColor);
-    return () => media.removeEventListener('change', syncThemeColor);
-  }, [theme]);
-
-  useEffect(() => {
-    if (!opened) return;
-    const closeOutside = (event: PointerEvent) => {
-      if (pickerRef.current && !pickerRef.current.contains(event.target as Node)) setOpened(false);
-    };
-    const closeEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setOpened(false);
-    };
-    document.addEventListener('pointerdown', closeOutside);
-    document.addEventListener('keydown', closeEscape);
-    return () => {
-      document.removeEventListener('pointerdown', closeOutside);
-      document.removeEventListener('keydown', closeEscape);
-    };
-  }, [opened]);
-
-  return <div className="theme-picker" ref={pickerRef}>
-    <button type="button" className="theme-trigger" onClick={() => setOpened(!opened)} aria-expanded={opened} aria-haspopup="menu" aria-label={'Тема: ' + labels[theme]}>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2" /><path d="M8 21h8m-4-3v3" /></svg>
-      <span>{labels[theme]}</span><svg className="down-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
-    </button>
-    {opened && <div className="theme-menu" role="menu" aria-label="Выбор темы">
-      {(['auto', 'dark', 'light'] as ThemeChoice[]).map(value =>
-        <button key={value} type="button" role="menuitemradio" aria-checked={theme === value} className={theme === value ? 'theme-option selected' : 'theme-option'} onClick={() => { setTheme(value); setOpened(false); }}>
-          {labels[value]}{theme === value && <span aria-hidden="true">✓</span>}
-        </button>
-      )}
-    </div>}
-  </div>;
-}
-
 function Header() {
   return <header className="header" id="top">
     <div className="container header-inside">
@@ -216,7 +152,7 @@ function Header() {
         <a className="github-link" href="https://github.com/one4sv" target="_blank" rel="noopener noreferrer" aria-label="GitHub one4sv">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297a12 12 0 0 0-3.793 23.385c.6.111.82-.261.82-.577v-2.234c-3.338.726-4.043-1.416-4.043-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.605-2.665-.304-5.466-1.333-5.466-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.301 1.23a11.52 11.52 0 0 1 3.003-.404c1.019.005 2.045.138 3.003.404 2.291-1.552 3.297-1.23 3.297-1.23.655 1.652.243 2.873.12 3.176.77.84 1.235 1.91 1.235 3.221 0 4.61-2.805 5.624-5.478 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.216.694.825.576A12.001 12.001 0 0 0 12 .297Z" /></svg>
         </a>
-        <ThemePicker />
+        <a className="telegram-link" href="https://t.me/one4sv" target="_blank" rel="noopener noreferrer" aria-label="Telegram — @one4sv"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 3.5 2.9 10.7c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 1.9 5.7c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.4-2.4 5 3.7c.9.5 1.5.2 1.7-.9l3.2-15.3c.3-1.3-.5-1.9-1.7-1.4ZM9 13.5l10.9-6.9c.5-.3.9-.1.6.2l-9 8.1-.4 4.1L9 13.5Z"/></svg><span>Telegram</span></a>
       </div>
     </div>
   </header>;
