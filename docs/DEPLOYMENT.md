@@ -1,7 +1,7 @@
 # Сборка и публикация
 
 Исходники: https://github.com/one4sv/one4sv-studio, ветка main.
-Публикация: Cloudflare Workers Static Assets, проект one4sv-studio, адрес https://one4sv-studio.kutenko18.workers.dev/ Старый Vercel deployment сохранён без Git-автодеплоя.
+Публикация: Cloudflare Workers Static Assets, проект one4sv-studio, адрес https://one4sv-studio.one4sv.workers.dev/ Старый Vercel deployment сохранён без Git-автодеплоя.
 
 ## Локально
 
