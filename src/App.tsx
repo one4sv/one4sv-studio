@@ -48,7 +48,7 @@ const projects: Project[] = [
     intro: 'Проекты, эксперименты и живые прототипы.',
     description: 'Рабочее пространство для разработки и проверки интерфейсов. Внутри проектов — эксперименты, варианты, интерактивные компоненты, документация, код, скриншоты и замечания. Поддерживаются локальное и облачное рабочие пространства.',
     technologies: ['JavaScript', 'HTML', 'CSS', 'Supabase'],
-    openUrl: 'https://one4sv-il.vercel.app/',
+    openUrl: 'https://interactive-labs.kutenko18.workers.dev/',
     sourceUrl: 'https://github.com/one4sv/one4sv-studio/tree/main/lab',
     screenshots: [
       { src: '/assets/il-projects.png', title: 'Проекты', description: 'Обзор рабочих пространств и создание проекта' },
