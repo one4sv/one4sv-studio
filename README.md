@@ -3,8 +3,8 @@
 Независимая студия цифровых продуктов. Я создаю приложения для повседневной жизни, общения, организации личного пространства и экспериментов. Каждый продукт развивается самостоятельно, постепенно формируя общую экосистему.
 
 - [Achieve Together](https://achievetogether.vercel.app/) — активности, цели, планы и общение.
-- [Interactive Labs](https://interactive-labs.one4sv.workers.dev/) — рабочие пространства, эксперименты и интерактивные прототипы.
-- [oneAcc](https://oneacc.vercel.app/) — прототип центра управления единым аккаунтом; авторизация в разработке.
+- [Interactive Labs](https://interactive-labs.one4sv.workers.dev/) — рабочие пространства, эксперименты, сравнение прототипов, ревизии и задачи.
+- [oneAcc](https://oneacc.vercel.app/) — единая учётная запись, безопасность, активные сессии и подключённые приложения.
 - [Localhost Manager](https://github.com/one4sv/Localhost-Manager) — управление локальными сервисами Windows.
 
 Заморожены: Digital Wardrobe, oneVault, Atrium и let’s Meet.

@@ -45,10 +45,10 @@ const projects: Project[] = [
     category: 'Экспериментальная среда',
     iconSrc: '/assets/il-icon.svg',
     intro: 'Проекты, эксперименты и живые прототипы.',
-    description: 'Рабочее пространство для разработки и проверки интерфейсов. Внутри проектов — эксперименты, варианты, интерактивные компоненты, документация, код, скриншоты и замечания. Поддерживаются локальное и облачное рабочие пространства.',
+    description: 'Рабочее пространство для разработки и проверки интерфейсов: проекты, эксперименты, интерактивные прототипы, сравнение вариантов, ревизии компонентов, замечания и задачи. Код, документация и скриншоты доступны в локальных и облачных рабочих пространствах.',
     technologies: ['JavaScript', 'HTML', 'CSS', 'Supabase'],
     openUrl: 'https://interactive-labs.one4sv.workers.dev/',
-    sourceUrl: 'https://github.com/one4sv/one4sv-studio/tree/main/lab',
+    sourceUrl: 'https://github.com/one4sv/interactive-labs',
     screenshots: [
       { src: '/assets/il-projects.png', title: 'Проекты', description: 'Обзор рабочих пространств и создание проекта' },
       { src: '/assets/il-experiments.png', title: 'Эксперименты', description: 'Выбор эксперимента внутри проекта Achieve Together' },
@@ -61,14 +61,14 @@ const projects: Project[] = [
     number: '03',
     name: 'oneAcc',
     heading: <>oneAcc<span className="period">.</span></>,
-    category: 'Единый аккаунт · прототип',
+    category: 'Единая учётная запись',
     iconSrc: '/assets/oneacc-icon.svg',
     intro: 'Один аккаунт. Все ваши приложения.',
-    description: 'Центр управления учётной записью, личными данными, безопасностью, устройствами и подключёнными приложениями. Интерфейс уже доступен; единая авторизация AT и IL находится в разработке.',
-    technologies: ['HTML', 'CSS', 'JavaScript', 'PWA'],
+    description: 'Единая учётная запись для сервисов студии. Управление личными данными, активными сессиями, подключёнными приложениями, двухфакторной защитой и уведомлениями о входах. Восстановление доступа поддерживает Telegram; интеграция сервисов развивается.',
+    technologies: ['React 19', 'JavaScript', 'Node.js', 'PostgreSQL', 'PWA'],
     openUrl: 'https://oneacc.vercel.app/',
     screenshots: [
-      { src: '/assets/oneacc-overview.png', title: 'Обзор', description: 'Демонстрационный хаб аккаунта и продуктов студии' }
+      { src: '/assets/oneacc-overview.png', title: 'Обзор', description: 'Личный кабинет oneAcc и продукты студии' }
     ]
   },
   {
